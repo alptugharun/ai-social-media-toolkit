@@ -23,6 +23,10 @@ EXTRA_RESOURCES = {
     "integrations/README.md",
     "prompts/assistants/plugin-mcp-architect.md",
 }
+CONTEXT_RESOURCES = {
+    "references/CREATOR-CONTEXT-TEMPLATE.md",
+    "examples/CREATOR-CONTEXT-EXAMPLE.md",
+}
 
 
 def frontmatter_field(text: str, field: str) -> str | None:
@@ -102,7 +106,7 @@ class PluginPackageTests(unittest.TestCase):
             self.assertEqual(self.manifest["version"], bundled_manifest["version"])
             for skill_dir in self.skill_dirs:
                 self.assertIn(f"skills/{skill_dir.name}/SKILL.md", names)
-            self.assertTrue(EXTRA_RESOURCES.issubset(names))
+            self.assertTrue((EXTRA_RESOURCES | CONTEXT_RESOURCES).issubset(names))
             for notice in ("skills/LICENSE", "LICENSE.md", "THIRD-PARTY-NOTICES.md"):
                 self.assertIn(notice, names)
             self.assertFalse(any(name.startswith(".git") for name in names))
@@ -140,6 +144,29 @@ class PluginPackageTests(unittest.TestCase):
                         continue
                     self.assertNotIn("..", Path(target).parts)
                     self.assertTrue((extracted / target).is_file(), f"{name} -> {target}")
+
+    def test_extracted_plugin_contains_original_context_first_use_inputs(self):
+        """The context skill needs its shared root-level resources after extraction."""
+        with tempfile.TemporaryDirectory() as temp_dir:
+            out = Path(temp_dir) / "plugin.zip"
+            result = subprocess.run(
+                [sys.executable, str(BUILDER), "--output", str(out)],
+                cwd=ROOT, text=True, capture_output=True, timeout=30,
+            )
+            self.assertEqual(0, result.returncode, result.stderr)
+            extracted = Path(temp_dir) / "extracted"
+            with zipfile.ZipFile(out) as archive:
+                names = archive.namelist()
+                self.assertEqual(len(names), len(set(names)))
+                archive.extractall(extracted)
+            for relative in CONTEXT_RESOURCES:
+                self.assertEqual((ROOT / relative).read_bytes(),
+                                 (extracted / relative).read_bytes(), relative)
+            for name in ("README.md", "README_TR.md"):
+                text = (extracted / "skills" / "creator-context-builder" / name).read_text(encoding="utf-8")
+                for relative in CONTEXT_RESOURCES:
+                    self.assertIn(relative, text)
+            self.assertIn("skills/creator-context-builder/SKILL.md", names)
 
     def test_plugin_architect_external_resources_are_in_bundle_allowlist(self):
         text = (SKILLS / "plugin-mcp-architect" / "SKILL.md").read_text(encoding="utf-8")

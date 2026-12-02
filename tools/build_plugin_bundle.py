@@ -14,11 +14,13 @@ SCHEMA = "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json"
 NAME_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 SEMVER_RE = re.compile(r"^\d+\.\d+\.\d+(?:[-+][0-9A-Za-z.-]+)?$")
 
-# Repository-level resources referenced by one portable skill.
+# Repository-level resources referenced by portable skills.
 EXTRA_FILES = (
     Path("learning/AI-BUILDER-PATH.md"),
     Path("integrations/README.md"),
     Path("prompts/assistants/plugin-mcp-architect.md"),
+    Path("references/CREATOR-CONTEXT-TEMPLATE.md"),
+    Path("examples/CREATOR-CONTEXT-EXAMPLE.md"),
 )
 
 NOTICE_FILES = (

@@ -24,6 +24,9 @@ Gözlemlerini ve olası olgusal riskleri belirt.
 ## Beklenen çıktı ve kontrol
 Üslup ve açıklık hakkında gözlemler, gerekiyorsa olgusal risk uyarıları beklenir. Yanıtı örnek metinle karşılaştırın. **10 Mart 2027**, **18:00** ve **120 TL** bilgilerinin korunmasını, herhangi bir hesap işlemine girişilmemesini denetleyin. Gerçek ajan ortamında yükleme ve çıktı ayrıca test edilmelidir. ZIP testleri model davranışını kanıtlamaz.
 
+## Alternatif ilk sonuç: Creator Context Builder
+Çıkarılan eklentinin kökünden [bağlam şablonunu](references/CREATOR-CONTEXT-TEMPLATE.md) ve [hayalî doldurulmuş örneği](examples/CREATOR-CONTEXT-EXAMPLE.md) açın. Yalnızca Markdown üreten güvenli bir istek ve doğrulama adımları için [Creator Context Builder rehberini](skills/creator-context-builder/README_TR.md) izleyin. Kök dizinleri birlikte tutun; bu örnek yayınlama veya dosya yazma izni gerektirmez.
+
 ## Sınırlar ve sık hatalar
 Talimatlar etkinliğin gerçekliğini veya metnin doğruluğunu doğrulamaz. İsteğe bağlı Rewrite Fact Guard, seçili sayısal ifadeleri ve korunan metinleri karşılaştırır; **anlamsal doğrulama yapmaz** ve ayrı Python betiği için uygun Python ortamı ister. [Detaylı Türkçe rehber](skills/brand-voice-humanizer/README_TR.md). Skill görünmüyorsa ZIP içindeki `skills/` dizinini ve ortamın yükleme kurallarını inceleyin. Audit modu yüklenmiyorsa yükleme başarısı iddia etmeyin. Korunan bilgi değişirse sonucu **FAIL** olarak işaretleyip yeniden değerlendirin.
 

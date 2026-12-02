@@ -72,7 +72,9 @@ ai-social-media-toolkit/
 │   └── plugin-mcp-architect/
 ├── learning/AI-BUILDER-PATH.md
 ├── integrations/README.md
-└── prompts/assistants/plugin-mcp-architect.md
+├── prompts/assistants/plugin-mcp-architect.md
+├── references/CREATOR-CONTEXT-TEMPLATE.md
+└── examples/CREATOR-CONTEXT-EXAMPLE.md
 ```
 
 Portable Agent Plugins discover `skills/` from the plugin root automatically. The root portable manifest does not need a Codex-only `skills` path field.
@@ -107,6 +109,7 @@ The builder intentionally includes only:
 - `plugin.json`;
 - installable skill directories;
 - the three repository-level resources currently referenced by `plugin-mcp-architect`;
+- the shared context template and synthetic example used by `creator-context-builder`;
 - standalone English and Turkish first-result guides;
 - applicable license and third-party notice files.
 

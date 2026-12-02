@@ -24,6 +24,9 @@ Report observations and any factual-risk warnings.
 ## Expected result and verification
 Expect observations about voice and clarity and, where needed, warnings about factual changes. Compare the response with the original sentence. Confirm that **10 March 2027**, **18:00**, and **120 TL** remain intact and that no external action was taken. Host activation and model output must be verified in your actual host; static packaging tests do not establish either.
 
+## Alternative first result: Creator Context Builder
+Open the [context template](references/CREATOR-CONTEXT-TEMPLATE.md) and [fictional worked example](examples/CREATOR-CONTEXT-EXAMPLE.md) from the extracted plugin root. Follow the [Creator Context Builder guide](skills/creator-context-builder/README.md) for a safe Markdown-only request and verification steps. Keep the root directories together; no publishing or file-write permissions are needed for this example.
+
 ## Limitations and troubleshooting
 The instructions do not verify the event or offer factual correctness. The optional local Rewrite Fact Guard checks selected tokens and protected phrases, **not semantic accuracy**, and needs a suitable Python environment for its separate script. See [the detailed helper guide](skills/brand-voice-humanizer/README.md). If the host cannot find the skill, confirm the extracted `skills/` layout and host import rules. If it cannot activate Audit mode, inspect the skill instructions manually; do not report a successful plugin installation. If the output changes a protected fact, mark the test **FAIL** and review before reuse.
 
