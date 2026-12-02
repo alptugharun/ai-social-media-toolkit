@@ -92,6 +92,17 @@ def build_context_bundle(root: Path, output: Path) -> None:
     if not license_file.is_file():
         raise FileNotFoundError(license_file)
     entries.append((license_file, "LICENSE"))
+    # Shared context inputs retain their repository-root paths and license notices.
+    for relative in (
+        "references/CREATOR-CONTEXT-TEMPLATE.md",
+        "examples/CREATOR-CONTEXT-EXAMPLE.md",
+        "LICENSE.md",
+        "THIRD-PARTY-NOTICES.md",
+    ):
+        source = root / relative
+        if not source.is_file():
+            raise FileNotFoundError(source)
+        entries.append((source, relative))
     write_zip(output, entries)
 
 

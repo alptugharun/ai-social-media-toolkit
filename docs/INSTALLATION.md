@@ -39,7 +39,7 @@ The all-skills bundle includes:
 - the creator-context synthetic example and shared references;
 - the applicable `skills/LICENSE`, repository `LICENSE.md`, and `THIRD-PARTY-NOTICES.md`.
 
-The narrow `creator-context-builder` archive carries the skills MIT license as `LICENSE`. The Creator Frame Studio archive carries the tools MIT license beside the app as `creator-frame-studio/LICENSE`.
+The narrow `creator-context-builder` archive carries the skills MIT license as `LICENSE`, the repository license and notices for shared material, and the local context template and synthetic example at their original `references/` and `examples/` paths. After extraction, open `creator-context-builder/README.md` or `creator-context-builder/README_TR.md` from the archive root. The guides work without cloning the repository; agent-host activation still needs separate verification. The Creator Frame Studio archive carries the tools MIT license beside the app as `creator-frame-studio/LICENSE`.
 
 A package containing a license file does **not** prove runtime compatibility, vulnerability status, or successful installation. It makes the applicable distribution terms and first-use route available inside the downloaded artifact.
 

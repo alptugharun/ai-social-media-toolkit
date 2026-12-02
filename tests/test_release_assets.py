@@ -73,6 +73,52 @@ class ReleaseAssetTests(unittest.TestCase):
             self.assertIn("LICENSE", names)
             self.assertFalse(any(name.startswith("creator-ops/") for name in names))
 
+    def test_extracted_context_bundle_first_result_inputs(self):
+        """Check local guide paths and original bytes, not host activation."""
+        with tempfile.TemporaryDirectory() as temp:
+            parent = Path(temp)
+            out = self.build(parent)
+            extracted = parent / "context"
+            with zipfile.ZipFile(out / "creator-context-builder-v0.3.0-alpha.1.zip") as archive:
+                names = archive.namelist()
+                self.assertEqual(len(names), len(set(names)))
+                archive.extractall(extracted)
+            for relative in (
+                "references/CREATOR-CONTEXT-TEMPLATE.md",
+                "examples/CREATOR-CONTEXT-EXAMPLE.md",
+                "LICENSE.md",
+                "THIRD-PARTY-NOTICES.md",
+            ):
+                self.assertEqual((ROOT / relative).read_bytes(), (extracted / relative).read_bytes())
+            self.assertEqual((ROOT / "skills/LICENSE").read_bytes(), (extracted / "LICENSE").read_bytes())
+            for guide in ("README.md", "README_TR.md"):
+                path = extracted / "creator-context-builder" / guide
+                text = path.read_text(encoding="utf-8")
+                for relative in (
+                    "references/CREATOR-CONTEXT-TEMPLATE.md",
+                    "examples/CREATOR-CONTEXT-EXAMPLE.md",
+                ):
+                    self.assertIn(relative, text)
+                    self.assertTrue((extracted / relative).is_file())
+                for target in re.findall(r"\]\(([^)#]+)(?:#[^)]+)?\)", text):
+                    if target.startswith(("https://", "http://", "mailto:")):
+                        continue
+                    local = (path.parent / target).resolve()
+                    self.assertTrue(local.is_relative_to(extracted.resolve()), target)
+                    self.assertTrue(local.is_file(), target)
+            self.assertFalse(any(name.startswith("creator-ops/") for name in names))
+
+    def test_context_bundle_fails_if_shared_template_missing(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            (root / "skills" / "creator-context-builder").mkdir(parents=True)
+            (root / "skills" / "creator-context-builder" / "SKILL.md").write_text("synthetic", encoding="utf-8")
+            (root / "skills" / "LICENSE").write_text("synthetic license", encoding="utf-8")
+            out = root / "context.zip"
+            with self.assertRaises(FileNotFoundError):
+                bra.build_context_bundle(root, out)
+            self.assertFalse(out.exists())
+
     def test_frame_studio_asset_is_offline_app_without_tests(self):
         with tempfile.TemporaryDirectory() as temp:
             out = self.build(Path(temp))
