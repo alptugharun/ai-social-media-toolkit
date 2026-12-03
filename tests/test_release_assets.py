@@ -64,6 +64,39 @@ class ReleaseAssetTests(unittest.TestCase):
             ):
                 self.assertIn(required, names)
 
+    def test_extracted_skills_bundle_has_architect_read_first_resources(self):
+        """Resolve the architect's direct first-read links using extracted ZIP bytes."""
+        with tempfile.TemporaryDirectory() as temp:
+            parent = Path(temp)
+            out = self.build(parent)
+            extracted = parent / "skills-pack"
+            with zipfile.ZipFile(out / "agent-skills-v0.3.0-alpha.1.zip") as archive:
+                names = archive.namelist()
+                self.assertEqual(len(names), len(set(names)))
+                archive.extractall(extracted)
+
+            skill = extracted / "skills/plugin-mcp-architect/SKILL.md"
+            section = skill.read_text(encoding="utf-8").split("## Read first\n", 1)[1]
+            section = section.split("\n## ", 1)[0]
+            links = re.findall(r"\]\(([^)#]+)(?:#[^)]+)?\)", section)
+            self.assertEqual(3, len(links))
+            expected = {
+                "learning/AI-BUILDER-PATH.md",
+                "integrations/README.md",
+                "prompts/assistants/plugin-mcp-architect.md",
+            }
+            resolved = set()
+            for target in links:
+                local = (skill.parent / target).resolve()
+                self.assertTrue(local.is_relative_to(extracted.resolve()), target)
+                self.assertTrue(local.is_file(), target)
+                relative = local.relative_to(extracted.resolve()).as_posix()
+                resolved.add(relative)
+                self.assertEqual((ROOT / relative).read_bytes(), local.read_bytes(), relative)
+            self.assertEqual(expected, resolved)
+            for relative in ("skills/LICENSE", "LICENSE.md", "THIRD-PARTY-NOTICES.md"):
+                self.assertEqual((ROOT / relative).read_bytes(), (extracted / relative).read_bytes())
+
     def test_context_builder_asset_is_narrow(self):
         with tempfile.TemporaryDirectory() as temp:
             out = self.build(Path(temp))

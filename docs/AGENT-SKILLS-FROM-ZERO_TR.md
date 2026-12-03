@@ -286,6 +286,8 @@ Deterministik offline tarama için standalone Python CLI projesini kullan.
 
 **Beklenen sonuç:** mimari karar + sınır + implementation/test planı.
 
+**Çıkarılmış tüm-skill ZIP'i (yalnızca yeni paketleme):** `skills/plugin-mcp-architect/SKILL.md` dosyasındaki üç yerel Read first bağlantısını açın. Öğrenme rehberi, entegrasyon merkezi ve asistan prompt'u özgün yollarını ve lisans bildirimlerini korur. Diğer bağlantılar tam kaynak kodu gerektirebilir. Bu kaynak değişikliği geçmiş `v0.3.0-alpha.1` indirmelerini güncellemez.
+
 **Sınır:** external registry/deployment işlemini kendi başına yapmış sayılmaz.
 
 ---

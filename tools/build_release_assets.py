@@ -74,6 +74,9 @@ def build_skills_bundle(root: Path, output: Path) -> None:
         root / "docs" / "START-FROM-ZERO.md",
         root / "docs" / "START-FROM-ZERO_TR.md",
         root / "examples" / "CREATOR-CONTEXT-EXAMPLE.md",
+        root / "learning" / "AI-BUILDER-PATH.md",
+        root / "integrations" / "README.md",
+        root / "prompts" / "assistants" / "plugin-mcp-architect.md",
     ]
     for source in extras:
         if not source.is_file():

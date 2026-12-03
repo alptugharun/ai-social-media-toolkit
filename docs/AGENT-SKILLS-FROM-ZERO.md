@@ -286,6 +286,8 @@ For deterministic offline scanning, use the standalone **Agent Skill Safety Audi
 
 **Expected result:** architecture decision, boundaries, implementation path and test/release plan.
 
+**Extracted all-skills ZIP (new packaging only):** open `skills/plugin-mcp-architect/SKILL.md` and follow its three local Read first links. The learning guide, integrations hub and assistant prompt retain their original paths and license notices. Further links may require the full source checkout. Historical `v0.3.0-alpha.1` downloads are not updated by this source change.
+
 **Limit:** an architecture brief does not publish/register/deploy the external integration by itself.
 
 ---
