@@ -97,6 +97,46 @@ class ReleaseAssetTests(unittest.TestCase):
             for relative in ("skills/LICENSE", "LICENSE.md", "THIRD-PARTY-NOTICES.md"):
                 self.assertEqual((ROOT / relative).read_bytes(), (extracted / relative).read_bytes())
 
+    def test_extracted_skill_and_plugin_bundles_preserve_shared_reference_paths(self):
+        """Check direct root-relative Markdown references, not all links or host behavior."""
+        with tempfile.TemporaryDirectory() as temp:
+            parent = Path(temp)
+            out = self.build(parent)
+            expected = {
+                "references/CREATOR-CONTEXT-TEMPLATE.md",
+                "references/EVIDENCE-POLICY.md",
+                "references/FOCUS-TRACTION-PLAYBOOK.md",
+                "references/GITHUB-GROWTH-PLAYBOOK.md",
+                "references/MAPS-AI-OPPORTUNITY-PLAYBOOK.md",
+                "references/OPEN-SOURCE-MONETIZATION-PLAYBOOK.md",
+                "references/PINTEREST-AUTOMATION-PLAYBOOK.md",
+                "references/STRATEGIC-DECISION-FRAMEWORK.md",
+            }
+            for filename in (
+                "agent-skills-v0.3.0-alpha.1.zip",
+                "ai-social-media-toolkit-plugin-0.6.0.zip",
+            ):
+                with self.subTest(bundle=filename):
+                    extracted = parent / filename.removesuffix(".zip")
+                    with zipfile.ZipFile(out / filename) as archive:
+                        names = archive.namelist()
+                        self.assertEqual(len(names), len(set(names)))
+                        archive.extractall(extracted)
+                    found = set()
+                    skills = sorted(extracted.glob("skills/*/SKILL.md"))
+                    self.assertEqual(19, len(skills))
+                    for skill in skills:
+                        found.update(re.findall(
+                            r"`(references/[A-Za-z0-9._-]+\.md)`",
+                            skill.read_text(encoding="utf-8"),
+                        ))
+                    self.assertTrue(expected.issubset(found))
+                    for relative in found | {"LICENSE.md", "skills/LICENSE", "THIRD-PARTY-NOTICES.md"}:
+                        self.assertTrue((extracted / relative).is_file(), relative)
+                        self.assertEqual((ROOT / relative).read_bytes(),
+                                         (extracted / relative).read_bytes(), relative)
+                    self.assertNotIn("tools/signal2content_score.py", names)
+
     def test_context_builder_asset_is_narrow(self):
         with tempfile.TemporaryDirectory() as temp:
             out = self.build(Path(temp))

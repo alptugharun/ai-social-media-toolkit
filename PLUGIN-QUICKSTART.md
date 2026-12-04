@@ -28,6 +28,8 @@ Expect observations about voice and clarity and, where needed, warnings about fa
 Open the [context template](references/CREATOR-CONTEXT-TEMPLATE.md) and [fictional worked example](examples/CREATOR-CONTEXT-EXAMPLE.md) from the extracted plugin root. Follow the [Creator Context Builder guide](skills/creator-context-builder/README.md) for a safe Markdown-only request and verification steps. Keep the root directories together; no publishing or file-write permissions are needed for this example.
 
 ## Limitations and troubleshooting
+For research skills, open named `references/*.md` files from the extracted plugin root. These include the [Evidence Policy](references/EVIDENCE-POLICY.md) and dated playbooks. They are not live evidence or permission to collect data. The repository-level Python tools require a full source checkout; the plugin remains skills-only.
+
 The instructions do not verify the event or offer factual correctness. The optional local Rewrite Fact Guard checks selected tokens and protected phrases, **not semantic accuracy**, and needs a suitable Python environment for its separate script. See [the detailed helper guide](skills/brand-voice-humanizer/README.md). If the host cannot find the skill, confirm the extracted `skills/` layout and host import rules. If it cannot activate Audit mode, inspect the skill instructions manually; do not report a successful plugin installation. If the output changes a protected fact, mark the test **FAIL** and review before reuse.
 
 ## Privacy, permissions and help

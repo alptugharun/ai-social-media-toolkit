@@ -109,6 +109,7 @@ The builder intentionally includes only:
 - `plugin.json`;
 - installable skill directories;
 - the three repository-level resources currently referenced by `plugin-mcp-architect`;
+- the direct root-relative Markdown references used by current skills, including the evidence policy and research/commercial playbooks; repository-level Python tools remain outside this skills-only package;
 - the shared context template and synthetic example used by `creator-context-builder`;
 - standalone English and Turkish first-result guides;
 - applicable license and third-party notice files.

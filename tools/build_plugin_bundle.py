@@ -20,6 +20,13 @@ EXTRA_FILES = (
     Path("integrations/README.md"),
     Path("prompts/assistants/plugin-mcp-architect.md"),
     Path("references/CREATOR-CONTEXT-TEMPLATE.md"),
+    Path("references/EVIDENCE-POLICY.md"),
+    Path("references/FOCUS-TRACTION-PLAYBOOK.md"),
+    Path("references/GITHUB-GROWTH-PLAYBOOK.md"),
+    Path("references/MAPS-AI-OPPORTUNITY-PLAYBOOK.md"),
+    Path("references/OPEN-SOURCE-MONETIZATION-PLAYBOOK.md"),
+    Path("references/PINTEREST-AUTOMATION-PLAYBOOK.md"),
+    Path("references/STRATEGIC-DECISION-FRAMEWORK.md"),
     Path("examples/CREATOR-CONTEXT-EXAMPLE.md"),
 )
 

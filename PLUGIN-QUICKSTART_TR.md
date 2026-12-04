@@ -28,6 +28,8 @@ Gözlemlerini ve olası olgusal riskleri belirt.
 Çıkarılan eklentinin kökünden [bağlam şablonunu](references/CREATOR-CONTEXT-TEMPLATE.md) ve [hayalî doldurulmuş örneği](examples/CREATOR-CONTEXT-EXAMPLE.md) açın. Yalnızca Markdown üreten güvenli bir istek ve doğrulama adımları için [Creator Context Builder rehberini](skills/creator-context-builder/README_TR.md) izleyin. Kök dizinleri birlikte tutun; bu örnek yayınlama veya dosya yazma izni gerektirmez.
 
 ## Sınırlar ve sık hatalar
+Araştırma skill'lerinin belirttiği `references/*.md` dosyalarını çıkarılan eklentinin kökünden açın. Bunlar arasında [Evidence Policy](references/EVIDENCE-POLICY.md) ve tarihli araştırma rehberleri bulunur. Canlı kanıt veya veri toplama izni değildir. Depo düzeyindeki Python araçları tam kaynak kodu gerektirir; eklenti yalnızca skill içerir.
+
 Talimatlar etkinliğin gerçekliğini veya metnin doğruluğunu doğrulamaz. İsteğe bağlı Rewrite Fact Guard, seçili sayısal ifadeleri ve korunan metinleri karşılaştırır; **anlamsal doğrulama yapmaz** ve ayrı Python betiği için uygun Python ortamı ister. [Detaylı Türkçe rehber](skills/brand-voice-humanizer/README_TR.md). Skill görünmüyorsa ZIP içindeki `skills/` dizinini ve ortamın yükleme kurallarını inceleyin. Audit modu yüklenmiyorsa yükleme başarısı iddia etmeyin. Korunan bilgi değişirse sonucu **FAIL** olarak işaretleyip yeniden değerlendirin.
 
 ## Gizlilik, yetkiler ve yardım
