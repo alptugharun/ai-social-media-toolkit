@@ -14,12 +14,30 @@ SCHEMA = "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json"
 NAME_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 SEMVER_RE = re.compile(r"^\d+\.\d+\.\d+(?:[-+][0-9A-Za-z.-]+)?$")
 
-# Repository-level resources referenced by one portable skill.
+# Repository-level resources referenced by portable skills.
 EXTRA_FILES = (
     Path("learning/AI-BUILDER-PATH.md"),
     Path("integrations/README.md"),
     Path("prompts/assistants/plugin-mcp-architect.md"),
+    Path("references/CREATOR-CONTEXT-TEMPLATE.md"),
+    Path("references/EVIDENCE-POLICY.md"),
+    Path("references/FOCUS-TRACTION-PLAYBOOK.md"),
+    Path("references/GITHUB-GROWTH-PLAYBOOK.md"),
+    Path("references/MAPS-AI-OPPORTUNITY-PLAYBOOK.md"),
+    Path("references/OPEN-SOURCE-MONETIZATION-PLAYBOOK.md"),
+    Path("references/PINTEREST-AUTOMATION-PLAYBOOK.md"),
+    Path("references/STRATEGIC-DECISION-FRAMEWORK.md"),
+    Path("examples/CREATOR-CONTEXT-EXAMPLE.md"),
 )
+
+NOTICE_FILES = (
+    Path("skills/LICENSE"),
+    Path("LICENSE.md"),
+    Path("THIRD-PARTY-NOTICES.md"),
+)
+
+# Self-contained first actions for people downloading the plugin ZIP.
+QUICKSTART_FILES = (Path("PLUGIN-QUICKSTART.md"), Path("PLUGIN-QUICKSTART_TR.md"))
 
 SKIP_NAMES = {"__pycache__", ".DS_Store"}
 SKIP_SUFFIXES = {".pyc", ".pyo"}
@@ -75,7 +93,7 @@ def bundle_files(root: Path) -> list[Path]:
     files = [root / "plugin.json"]
     for skill_dir in discover_skill_dirs(root):
         files.extend(iter_tree_files(skill_dir))
-    for relative in EXTRA_FILES:
+    for relative in (*EXTRA_FILES, *NOTICE_FILES, *QUICKSTART_FILES):
         path = root / relative
         if not path.is_file():
             raise ValueError(f"required plugin resource missing: {relative.as_posix()}")
