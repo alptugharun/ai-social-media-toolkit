@@ -207,6 +207,42 @@ class ReleaseAssetTests(unittest.TestCase):
             self.assertIn("creator-frame-studio/LICENSE", names)
             self.assertFalse(any("/tests/" in name for name in names))
 
+    def test_extracted_frame_studio_has_bilingual_offline_first_result(self):
+        """Check the extracted first-use route; browser interaction is manual."""
+        with tempfile.TemporaryDirectory() as temp:
+            parent = Path(temp)
+            out = self.build(parent)
+            filename = "creator-frame-studio-v0.3.0-alpha.1.zip"
+            extracted = parent / "frame"
+            with zipfile.ZipFile(out / filename) as archive:
+                names = archive.namelist()
+                self.assertEqual(len(names), len(set(names)))
+                archive.extractall(extracted)
+            app = extracted / "creator-frame-studio"
+            source = ROOT / "tools" / "creator-frame-studio"
+            for name in ("index.html", "styles.css", "app.js", "README.md", "README_TR.md"):
+                self.assertEqual((source / name).read_bytes(), (app / name).read_bytes(), name)
+            self.assertEqual((ROOT / "tools/LICENSE").read_bytes(), (app / "LICENSE").read_bytes())
+            html = (app / "index.html").read_text(encoding="utf-8")
+            script = (app / "app.js").read_text(encoding="utf-8")
+            for marker in ('href="styles.css"', 'src="app.js"', 'id="demoBtn"',
+                           'id="exportOne"', 'value="image/png"'):
+                self.assertIn(marker, html)
+            for marker in ("Load sample project", "Export current image", "Örnek projeyi aç",
+                           "Bu görseli dışa aktar", "w:1080,h:1350"):
+                self.assertIn(marker, script)
+            for guide, labels in (
+                ("README.md", ("Load sample project", "Export current image")),
+                ("README_TR.md", ("Örnek projeyi aç", "Bu görseli dışa aktar")),
+            ):
+                text = (app / guide).read_text(encoding="utf-8")
+                for marker in ("creator-frame-studio/index.html", "styles.css", "app.js",
+                               "1080 × 1350", "PNG", *labels):
+                    self.assertIn(marker, text, guide)
+            checksum = hashlib.sha256((out / filename).read_bytes()).hexdigest()
+            self.assertIn(f"{checksum}  {filename}",
+                          (out / "SHA256SUMS.txt").read_text(encoding="utf-8").splitlines())
+
     def test_skills_bundle_readme_local_links_resolve_inside_archive(self):
         with tempfile.TemporaryDirectory() as temp:
             out = self.build(Path(temp))

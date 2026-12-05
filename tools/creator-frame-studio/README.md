@@ -40,6 +40,17 @@ A design can look good in the editor and still lose important text, faces or cal
 
 The presets are **working canvases**, not a claim that every publishing route accepts every format. Platform UI and crops can change.
 
+## First result from the downloaded ZIP (no Git required)
+
+1. Extract the entire archive to a local folder. Open `creator-frame-studio/index.html` in a modern browser. Keep `styles.css` and `app.js` beside it. No installation, account, API key or paid service is required for this offline example.
+2. Choose **EN** if needed, then **Load sample project**. If you already have unsaved work, save it before replacing the project. The generated sample contains three pages; no personal image is needed.
+3. Keep the first page and the default Instagram 4:5 canvas. Select PNG under **File format** and click **Export current image**.
+4. Open the downloaded PNG with your image viewer. Check that its actual dimensions are 1080 × 1350 pixels and that the artwork and text are present without editor controls or guide lines. The filename contains `1080x1350`; the filename alone is not proof of the image dimensions.
+
+If the editor looks unstyled or does not respond, check that all three app files were extracted together. If no PNG arrives, check the browser's download permissions/history and retry; do not disable browser security. Report reproducible problems in the [feedback issue](https://github.com/alptugharun/ai-social-media-toolkit/issues/169), including browser/version and the failed step, without personal images.
+
+This is a manual first-use check, not proof of compatibility with every browser or platform. The ZIP omits development tests; see the source checkout for those. The app does not publish to social media.
+
 ## Run locally
 
 Clone the toolkit and open the tool:
