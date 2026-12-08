@@ -36,6 +36,7 @@ The all-skills bundle includes:
 - `skills/README.md`;
 - English and Turkish zero-to-first-result Agent Skills guides;
 - the full usage guide and installation guide;
+- the runtime verification matrix and report template for reading offline; the actual host verification commands require the full source checkout;
 - the creator-context synthetic example and shared references;
 - the direct root-relative Markdown references used by the current skill instructions, including the evidence policy and research/commercial playbooks (dated guidance, not current live data); source-checkout Python tools are not included;
 - the three direct `plugin-mcp-architect` first-read resources at their original paths (`learning/`, `integrations/`, `prompts/`); additional links in those resources may require the full source checkout;

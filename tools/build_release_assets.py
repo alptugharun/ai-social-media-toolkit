@@ -74,6 +74,8 @@ def build_skills_bundle(root: Path, output: Path) -> None:
         root / "references" / "PINTEREST-AUTOMATION-PLAYBOOK.md",
         root / "references" / "STRATEGIC-DECISION-FRAMEWORK.md",
         root / "docs" / "INSTALLATION.md",
+        root / "docs" / "RUNTIME-VERIFICATION.md",
+        root / "docs" / "RUNTIME-VERIFICATION-TEMPLATE.md",
         root / "docs" / "AGENT-SKILLS-FROM-ZERO.md",
         root / "docs" / "AGENT-SKILLS-FROM-ZERO_TR.md",
         root / "docs" / "HOW-TO-USE-EVERYTHING.md",

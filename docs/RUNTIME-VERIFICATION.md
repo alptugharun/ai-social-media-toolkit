@@ -28,6 +28,8 @@ Keep local file checks, installer tests, host discovery, host invocation and out
 
 ## Prerequisites
 
+If you are reading this guide inside the extracted all-skills ZIP, you can inspect the evidence matrix and [report template](RUNTIME-VERIFICATION-TEMPLATE.md) offline. To run the verification commands below, use the [full source checkout](https://github.com/alptugharun/ai-social-media-toolkit); the installer, scoring tools, CSV fixture and MCP package are not included in that ZIP. Reading the guide is not a host test.
+
 Choose **one** runtime you can already access. You need its installed client or supported UI, valid account/model access where required, Git, and Python 3.11 for the repository's installer/scoring commands. Runtime usage may have separate plan or usage costs. You do not need write access to this repository, and there is no need to purchase a plan merely to claim an issue.
 
 Missing a prerequisite? Submit a BLOCKED report or choose a documentation-only contribution instead. Do not bypass an organization policy or relax sandbox permissions.
@@ -90,7 +92,7 @@ A PASS needs evidence that the real host discovered and invoked the skill, the r
 
 ## AI Workbench MCP: independent host verification
 
-The standalone package lives at [`packages/ai-workbench-mcp`](../packages/ai-workbench-mcp/README.md). Maintainer CI verifies the local package boundary, but that is not independent host evidence.
+The standalone package lives at [`packages/ai-workbench-mcp`](https://github.com/alptugharun/ai-social-media-toolkit/tree/main/packages/ai-workbench-mcp). Maintainer CI verifies the local package boundary, but that is not independent host evidence.
 
 From a clean checkout:
 
@@ -112,6 +114,6 @@ Use the same evidence requirements and [report template](RUNTIME-VERIFICATION-TE
 
 ## Submit your evidence
 
-For Agent Skill host evidence, post the filled [report template](RUNTIME-VERIFICATION-TEMPLATE.md) on [#38](https://github.com/alptugharun/ai-social-media-toolkit/issues/38). For the standalone MCP package, use [#110](https://github.com/alptugharun/ai-social-media-toolkit/issues/110). Use the [fork → PR guide](../CONTRIBUTING.md#submit-through-a-fork) for documentation or code corrections. A BLOCKED/FAIL report is useful feedback but does not complete a successful end-to-end verification task.
+For Agent Skill host evidence, post the filled [report template](RUNTIME-VERIFICATION-TEMPLATE.md) on [#38](https://github.com/alptugharun/ai-social-media-toolkit/issues/38). For the standalone MCP package, use [#110](https://github.com/alptugharun/ai-social-media-toolkit/issues/110). Use the [fork → PR guide](https://github.com/alptugharun/ai-social-media-toolkit/blob/main/CONTRIBUTING.md#submit-through-a-fork) for documentation or code corrections. A BLOCKED/FAIL report is useful feedback but does not complete a successful end-to-end verification task.
 
 Only promote a host to verified after a maintainer can reproduce the submitted, dated runtime/version-specific evidence. Local CI success alone never changes this matrix to PASS.

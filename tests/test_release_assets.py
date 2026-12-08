@@ -291,6 +291,46 @@ class ReleaseAssetTests(unittest.TestCase):
             ):
                 self.assertEqual((ROOT / relative).read_bytes(), (extracted / relative).read_bytes())
 
+    def test_extracted_installation_runtime_evidence_routes(self):
+        """Verify the offline evidence guide and template, not host execution."""
+        with tempfile.TemporaryDirectory() as temp:
+            parent = Path(temp)
+            out = self.build(parent)
+            extracted = parent / "runtime-guides"
+            with zipfile.ZipFile(out / "agent-skills-v0.3.0-alpha.1.zip") as archive:
+                names = archive.namelist()
+                self.assertEqual(len(names), len(set(names)))
+                archive.extractall(extracted)
+
+            for relative in (
+                "docs/INSTALLATION.md",
+                "docs/RUNTIME-VERIFICATION.md",
+                "docs/RUNTIME-VERIFICATION-TEMPLATE.md",
+                "LICENSE.md",
+                "THIRD-PARTY-NOTICES.md",
+            ):
+                path = extracted / relative
+                self.assertTrue(path.is_file(), relative)
+                self.assertEqual((ROOT / relative).read_bytes(), path.read_bytes(), relative)
+
+            for relative in ("docs/INSTALLATION.md", "docs/RUNTIME-VERIFICATION.md"):
+                path = extracted / relative
+                for target in re.findall(r"\]\(([^)#]+)(?:#[^)]+)?\)", path.read_text(encoding="utf-8")):
+                    if target.startswith(("https://", "http://", "mailto:")):
+                        continue
+                    local = (path.parent / target).resolve()
+                    self.assertTrue(local.is_relative_to(extracted.resolve()), target)
+                    self.assertTrue(local.is_file(), f"{relative} -> {target}")
+
+            guide = (extracted / "docs/RUNTIME-VERIFICATION.md").read_text(encoding="utf-8")
+            self.assertIn("## Codex: one reproducible test", guide)
+            self.assertIn("full source checkout", guide)
+            self.assertIn("NOT TESTED", guide)
+            for excluded in ("tools/install_skills.py", "tools/signal2content_score.py",
+                             "examples/signal2content-opportunities.csv",
+                             "packages/ai-workbench-mcp/README.md"):
+                self.assertNotIn(excluded, names)
+
     def test_zip_outputs_are_reproducible(self):
         with tempfile.TemporaryDirectory() as temp:
             base = Path(temp)
