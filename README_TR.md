@@ -201,3 +201,7 @@ Detay: [LICENSE.md](LICENSE.md)
 **Alptuğ Harun** · Sosyal Medya Uzmanı · Dijital İçerik Üreticisi · Practical AI Workflows
 
 [Website](https://alptugharun.com) · [LinkedIn](https://www.linkedin.com/in/alptugharun/)
+
+## Deneysel laboratuvar
+
+[Publish Proof / Yayın Kanıtı](labs/publish-proof/README.md) — yayın öncesi kaynak, tarih ve görsel hakları için çevrimdışı yapısal kontrol. Mevcut yayımlanmış skill paketine dahil değildir.
