@@ -1,0 +1,29 @@
+{
+  "title": "Example library opening hours (fictional fixture)",
+  "kind": "news",
+  "audience": "Local readers",
+  "reader_value": "Know when to visit the example library",
+  "headline": true,
+  "published_at": "2026-12-08T12:00:00Z",
+  "sources": [
+    {
+      "id": "s1",
+      "url": "https://example.org/library",
+      "checked_at": "2026-12-08T11:00:00Z"
+    }
+  ],
+  "claims": [
+    {
+      "text": "The example library opens at 10:00.",
+      "source_ids": [
+        "s1"
+      ],
+      "evidence": "Synthetic fixture: opening time listed in supplied notice.",
+      "state": "confirmed"
+    }
+  ],
+  "cover": {
+    "rights": "omitted",
+    "evidence": "Text-only example; no image used."
+  }
+}
