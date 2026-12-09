@@ -37,6 +37,17 @@ Bir tasarım editörde güzel görünüp başka bir yüzeye uyarlandığında ba
 
 Bunlar **çalışma tuvalleri**dir. Her paylaşım yolunun her oranı kabul ettiği iddia edilmez; platform arayüzleri ve kırpmaları değişebilir.
 
+## İndirilen ZIP ile ilk sonuç (Git gerekmez)
+
+1. Arşivin tamamını yerel bir klasöre çıkar. `creator-frame-studio/index.html` dosyasını modern bir tarayıcıda aç. `styles.css` ve `app.js` aynı klasörde kalmalı. Bu çevrimdışı örnek için kurulum, hesap, API anahtarı veya ücretli hizmet gerekmez.
+2. Gerekiyorsa **TR** seç, ardından **Örnek projeyi aç** düğmesine bas. Kaydedilmemiş çalışman varsa projeyi değiştirmeden önce kaydet. Oluşturulan örnek üç sayfa içerir; kişisel görsel gerekmez.
+3. İlk sayfayı ve varsayılan Instagram 4:5 tuvalini koru. **Dosya biçimi** alanında PNG seç ve **Bu görseli dışa aktar** düğmesine bas.
+4. İndirilen PNG'yi görsel görüntüleyicide aç. Gerçek boyutunun 1080 × 1350 piksel olduğunu, görsel ve metnin editör kontrolleri veya kılavuz çizgileri olmadan çıktığını kontrol et. Dosya adında `1080x1350` bulunur; dosya adı tek başına görsel boyutunu kanıtlamaz.
+
+Editör biçimsiz görünüyorsa veya tepki vermiyorsa üç uygulama dosyasının birlikte çıkarıldığını kontrol et. PNG gelmezse tarayıcının indirme izinlerini/geçmişini kontrol edip yeniden dene; tarayıcı güvenliğini kapatma. Tekrarlanabilir sorunları [geri bildirim kaydına](https://github.com/alptugharun/ai-social-media-toolkit/issues/169), tarayıcı/sürüm ve hatanın oluştuğu adımla, kişisel görsel paylaşmadan bildir.
+
+Bu, elle uygulanan ilk kullanım kontrolüdür; her tarayıcı veya platformla uyumluluğu kanıtlamaz. ZIP geliştirme testlerini içermez; bunlar tam kaynak kodundadır. Uygulama sosyal medyada paylaşım yapmaz.
+
 ## Yerelde çalıştır
 
 ```bash
