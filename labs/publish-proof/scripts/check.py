@@ -95,7 +95,9 @@ def evaluate(data, now):
         if checked is not None and kind == "news" and now - checked > timedelta(hours=24):
             add("source_check_stale", path + ".checked_at", "REVIEW")
         if "published_at" in source:
-            timestamp(source["published_at"], path + ".published_at")
+            source_published = timestamp(source["published_at"], path + ".published_at")
+            if checked is not None and source_published is not None and checked < source_published:
+                add("source_check_before_publication", path + ".checked_at", "REVIEW")
     claims = data.get("claims")
     if not isinstance(claims, list) or not claims:
         add("missing_claims", "claims")
