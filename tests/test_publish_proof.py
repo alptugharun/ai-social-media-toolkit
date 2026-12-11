@@ -51,6 +51,24 @@ class PublishProofTest(unittest.TestCase):
     def test_stale_check(self):
         self.ledger["sources"][0]["checked_at"] = "2026-12-06T12:00:00Z"
         self.has("source_check_stale", "REVIEW")
+    def test_source_checked_before_publication(self):
+        self.ledger = json.loads((ROOT / "examples" / "review.json").read_text(encoding="utf-8"))
+        self.has("source_check_before_publication", "REVIEW")
+        self.assertEqual(self.report()["findings"], [{"severity": "REVIEW", "code": "source_check_before_publication", "path": "sources[0].checked_at"}])
+    def test_source_chronology_equal_offsets(self):
+        self.ledger["sources"][0]["published_at"] = "2026-12-08T14:00:00+03:00"
+        self.assertEqual(self.report()["status"], "PASS")
+    def test_source_checked_after_publication(self):
+        self.ledger["sources"][0]["published_at"] = "2026-12-08T10:00:00Z"
+        self.assertEqual(self.report()["status"], "PASS")
+    def test_source_chronology_invalid_timestamp(self):
+        self.ledger["sources"][0]["published_at"] = "not-a-date"
+        self.has("invalid_timestamp")
+        self.assertNotIn("source_check_before_publication", [f["code"] for f in self.report()["findings"]])
+    def test_source_chronology_does_not_override_block(self):
+        self.ledger["sources"][0]["published_at"] = "2026-12-08T12:30:00Z"
+        self.ledger["cover"]["rights"] = "unknown"
+        self.has("source_check_before_publication")
     def test_cover(self):
         self.ledger["cover"]["rights"] = "unknown"
         self.has("unresolved_cover_rights")
