@@ -210,3 +210,7 @@ Bu kütüphane yalnızca Canva, Pinterest veya Reels için değil. ChatGPT/GPT'l
 Bir kart seçerek başlayabilir, talimatı örnek verinle doldurabilir, asistan paketi çıkarabilir veya test edilebilir yerel kodu çalıştırabilirsin. Kurulum, canlı model testi ve yayın ayrı adımlardır. Her ürünün kullanım yolu ve sınırları ilgili rehberde yer alır.
 
 </details>
+
+## Experimental lab
+
+[Publish Proof](labs/publish-proof/README.md) — offline editorial evidence-ledger preflight. Experimental, outside the released skill bundle; no automated fact-verification claim.
